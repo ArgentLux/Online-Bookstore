@@ -1,0 +1,10 @@
+{
+  "name": "mimirs-well",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MIMIR'S WELL - a bookstore demonstrating UI, API, and GnuCOBOL layers",
+  "scripts": {
+    "build:cobol": "sh scripts/build-cobol.sh",
+    "start": "node server.js"
+  }
+}

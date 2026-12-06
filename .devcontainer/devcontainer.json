@@ -1,0 +1,9 @@
+{
+  "name": "Mimir's Well",
+  "build": { "dockerfile": "Dockerfile" },
+  "postCreateCommand": "npm run build:cobol",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": { "label": "Mimir's Well", "onAutoForward": "openBrowser" }
+  }
+}

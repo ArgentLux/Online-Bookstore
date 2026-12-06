@@ -1,0 +1,244 @@
+/* ==========================================================
+   MIMIR'S WELL - styles.css
+   Dark library look: near-black backgrounds, ivory text,
+   antique gold accents.
+   ========================================================== */
+
+:root {
+  --bg: #111111;
+  --bg-2: #1a1a1a;
+  --card: #222222;
+  --gold: #c5a059;
+  --bronze: #8b7355;
+  --text: #f2ede3;
+  --muted: #aaa39a;
+  --border: #38332b;
+  --error: #c98a7a;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: normal; margin: 0; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand h1 {
+  font-size: 1.9rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+}
+.tagline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-style: italic;
+  font-family: var(--serif);
+}
+.site-header nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 22px;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+.site-header nav a:hover { color: var(--gold); }
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  padding: 32px 6%;
+  align-items: start;
+}
+#catalog h2, .cart-panel h2 {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bronze);
+}
+/* ---------- Book cards ---------- */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+}
+.book-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Book cover placeholder (drawn with CSS, so it never breaks) */
+.cover {
+  background: linear-gradient(135deg, var(--cover), #151515);
+  border-left: 8px solid var(--bronze);
+  height: 210px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+.cover-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--gold);
+  border-top: 1px solid var(--bronze);
+  border-bottom: 1px solid var(--bronze);
+  padding: 10px 0;
+  margin-top: 14px;
+}
+.cover-author {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.book-info { padding: 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.book-info h3 { font-size: 1.05rem; }
+.author { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.price { margin: 6px 0 0; color: var(--gold); font-size: 1.15rem; font-family: var(--serif); }
+.stock { margin: 0 0 10px; color: var(--muted); font-size: 0.8rem; }
+.book-info .btn { margin-top: auto; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  background: var(--gold);
+  color: #111;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: transparent; color: var(--gold); }
+.btn:disabled {
+  background: var(--bg-2);
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.btn-full { width: 100%; padding: 12px; }
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--bronze);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.btn-link:hover { color: var(--gold); }
+
+/* ---------- Cart ---------- */
+.cart-panel {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 22px;
+  position: sticky;
+  top: 20px;
+}
+.empty { color: var(--muted); font-style: italic; margin: 0 0 12px; }
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-name { font-family: var(--serif); }
+.cart-name small { display: block; color: var(--muted); font-family: var(--sans); }
+.cart-sub { color: var(--gold); text-align: right; }
+.qty { display: flex; align-items: center; gap: 8px; }
+.qty button, .remove {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+.qty button:hover, .remove:hover { border-color: var(--gold); color: var(--gold); }
+.remove { justify-self: end; font-size: 0.75rem; }
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+.cart-total span:last-child { color: var(--gold); }
+.note { color: var(--muted); font-size: 0.78rem; margin: 6px 0 0; }
+.checkout-title { margin-top: 26px; }
+.checkout-title + .btn { margin-top: 4px; }
+
+/* ---------- Order result ---------- */
+.order-result {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 0.9rem;
+}
+.order-result.success { border-color: var(--gold); }
+.order-result.error { border-color: var(--error); color: var(--error); }
+.order-result .line { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.order-result .grand {
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 8px;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+.order-result .small { color: var(--muted); font-size: 0.78rem; margin: 8px 0 0; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--muted);
+  text-align: center;
+  padding: 20px 6%;
+  font-size: 0.85rem;
+}
+.site-footer p { margin: 0 0 6px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .cart-panel { position: static; }
+  .site-header { flex-direction: column; align-items: flex-start; }
+  .site-header nav a { margin: 0 18px 0 0; }
+}
