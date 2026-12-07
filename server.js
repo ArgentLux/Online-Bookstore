@@ -24,12 +24,12 @@ const COBOL_PROGRAM = path.join(
 
 // ---------- Sample inventory ----------
 const ORIGINAL_BOOKS = [
-  { id: 1, title: "The Alchemist", author: "Paulo Coelho", price: 350, stock: 10, color: "#4a3a1f" },
-  { id: 2, title: "Atomic Habits", author: "James Clear", price: 450, stock: 8, color: "#2f3b36" },
-  { id: 3, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", price: 400, stock: 12, color: "#3b2f2f" },
-  { id: 4, title: "The Psychology of Money", author: "Morgan Housel", price: 380, stock: 10, color: "#2d3345" },
-  { id: 5, title: "Harry Potter", author: "J.K. Rowling", price: 500, stock: 6, color: "#3d2b3f" },
-  { id: 6, title: "Ikigai", author: "Hector Garcia & Francesc Miralles", price: 320, stock: 9, color: "#2b3f3f" }
+  { id: 1, title: "The Alchemist", author: "Paulo Coelho", price: 350, stock: 10, color: "#4a3a1f", image: "/images/alchemist.jpg" },
+  { id: 2, title: "Atomic Habits", author: "James Clear", price: 450, stock: 8, color: "#2f3b36", image: "/images/Atomic-Habits.jpg" },
+  { id: 3, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", price: 400, stock: 12, color: "#3b2f2f", image: "/images/rich-dad.jpg" },
+  { id: 4, title: "The Psychology of Money", author: "Morgan Housel", price: 380, stock: 10, color: "#2d3345", image: "/images/psychology-of-money.jpg" },
+  { id: 5, title: "The Way of Kings", author: "Brandon Sanderson", price: 500, stock: 6, color: "#3d2b3f", image: "/images/the-way-of-kings.jpg" },
+  { id: 6, title: "Ikigai", author: "Hector Garcia & Francesc Miralles", price: 320, stock: 9, color: "#2b3f3f", image: "/images/ikigai.jpg" }
 ];
 
 function copyBooks() {
@@ -274,7 +274,13 @@ const server = http.createServer((req, res) => {
     inventory = copyBooks();
     return sendJson(res, 200, { success: true, message: "Inventory restored.", products: inventory });
   }
-
+  // Book cover images
+  if (req.method === "GET" && url.startsWith("/images/")) {
+    const name = path.basename(url);
+    const types = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
+    const type = types[path.extname(name).toLowerCase()] || "application/octet-stream";
+    return sendFile(res, "images/" + name, type);
+  }
   res.writeHead(404, { "Content-Type": "text/plain" });
   res.end("Not found");
 });

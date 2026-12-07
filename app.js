@@ -65,6 +65,7 @@ function showCatalog() {
     return `
       <article class="book-card">
         <div class="cover" style="--cover: ${book.color}">
+                  <img class="cover-img" src="${book.image}" alt="${book.title}" onerror="this.remove()">
           <span class="cover-author">Book #${book.id}</span>
           <span class="cover-title">${book.title}</span>
           <span class="cover-author">${book.author}</span>
